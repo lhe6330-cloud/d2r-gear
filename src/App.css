@@ -1,0 +1,867 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* =========== 侧边栏 =========== */
+.sidebar {
+    width: 200px;
+    background: #1a1f2c;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    padding: 20px;
+    border-bottom: 1px solid #2a3140;
+}
+
+.logo h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.menu {
+    padding: 10px 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.menu-item {
+    width: 100%;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    color: #a0aec0;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    font-size: 14px;
+}
+
+.menu-item:hover {
+    background: #2a3140;
+    color: #fff;
+}
+
+.menu-item.active {
+    background: #3182ce;
+    color: #fff;
+}
+
+.menu-icon {
+    font-size: 18px;
+}
+
+/* =========== 主内容区 =========== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 顶部导航 */
+.top-bar {
+    padding: 15px 24px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.breadcrumb {
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    color: #718096;
+}
+
+.breadcrumb .separator {
+    color: #cbd5e0;
+}
+
+.breadcrumb .current {
+    color: #2d3748;
+    font-weight: 500;
+}
+
+/* 筛选栏 */
+.filter-bar {
+    padding: 16px 24px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.filter-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex: 1;
+}
+
+.filter-select {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 14px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.search-input {
+    flex: 1;
+    max-width: 400px;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #3182ce;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #3182ce;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #2c5282;
+}
+
+.btn-success {
+    background: #38a169;
+    color: #fff;
+}
+
+.btn-success:hover {
+    background: #2f855a;
+}
+
+.btn-danger {
+    background: #e53e3e;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #c53030;
+}
+
+.btn-secondary {
+    background: #718096;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #4a5568;
+}
+
+.btn-outline {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-outline:hover {
+    background: #f7fafc;
+}
+
+/* 装备网格 */
+.gear-grid {
+    flex: 1;
+    padding: 20px 24px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    align-content: start;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #718096;
+}
+
+.empty-state p {
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+/* 装备卡片 */
+.gear-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.gear-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.gear-header {
+    padding: 12px 16px;
+    background: #f7fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.gear-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.gear-body {
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+}
+
+.gear-image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background: #1a1a1a;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.gear-image-placeholder {
+    width: 100px;
+    height: 100px;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a0aec0;
+    font-size: 12px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.gear-attributes {
+    flex: 1;
+    min-width: 0;
+}
+
+.attributes-cn {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #4a5568;
+    word-break: break-all;
+}
+
+.attributes-code {
+    font-size: 11px;
+    color: #718096;
+    font-family: Consolas, monospace;
+    margin-top: 4px;
+    word-break: break-all;
+}
+
+/* 装备信息 */
+.gear-info {
+    padding: 12px 16px;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 4px 0;
+}
+
+.info-row .label {
+    color: #718096;
+}
+
+.info-row .price {
+    color: #e53e3e;
+    font-weight: 600;
+}
+
+.info-row .currency {
+    color: #ed8936;
+    font-size: 11px;
+}
+
+.info-row .account {
+    color: #3182ce;
+    font-family: monospace;
+}
+
+.info-row .links a {
+    color: #3182ce;
+    text-decoration: none;
+    margin-right: 8px;
+}
+
+.info-row .links a:hover {
+    text-decoration: underline;
+}
+
+.info-row .server {
+    color: #38a169;
+}
+
+.info-row .value {
+    color: #2d3748;
+    font-weight: 500;
+}
+
+.info-row.tr-price {
+    font-size: 11px;
+    color: #718096;
+}
+
+/* 操作按钮 */
+.gear-actions {
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+
+.action-btn.refresh {
+    background: #c6f6d5;
+}
+
+.action-btn.refresh:hover {
+    background: #9ae6b4;
+}
+
+.action-btn.edit {
+    background: #feebc8;
+}
+
+.action-btn.edit:hover {
+    background: #fbd38d;
+}
+
+.action-btn.download {
+    background: #bee3f8;
+}
+
+.action-btn.download:hover {
+    background: #90cdf4;
+}
+
+.action-btn.share {
+    background: #e9d8fd;
+}
+
+.action-btn.share:hover {
+    background: #d6bcfa;
+}
+
+.action-btn.sync {
+    background: #faf089;
+}
+
+.action-btn.sync:hover {
+    background: #f6e05e;
+}
+
+.action-btn.delete {
+    background: #fed7d7;
+}
+
+.action-btn.delete:hover {
+    background: #feb2b2;
+}
+
+/* =========== 模态框 =========== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 宽屏模态框 - 横向布局 */
+.modal-content.modal-wide {
+    max-width: 1100px;
+}
+
+.form-row-wide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* TR 价格紧凑样式 */
+.tr-price-row-compact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    background: #f7fafc;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.tr-price-row-compact select,
+.tr-price-row-compact input {
+    padding: 6px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.tr-price-row-compact select {
+    min-width: 50px;
+    background: #fff;
+}
+
+.tr-price-row-compact input[type="number"] {
+    width: 55px;
+}
+
+.tr-price-row-compact input[type="text"] {
+    width: 65px;
+}
+
+.plus-sign {
+    color: #3182ce;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    color: #2d3748;
+}
+
+.close-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #718096;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.close-btn:hover {
+    background: #f7fafc;
+}
+
+.edit-form {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: #4a5568;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3182ce;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* 横向布局下的 form-group */
+.form-column .form-group {
+    margin-bottom: 12px;
+}
+
+.form-column .form-group label {
+    margin-bottom: 4px;
+}
+
+.form-column .form-group input,
+.form-column .form-group select,
+.form-column .form-group textarea {
+    width: 100%;
+}
+
+.image-select-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.image-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #1a1a1a;
+}
+
+.image-preview.large {
+    width: 200px;
+    height: 200px;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.image-section {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* TR 价格紧凑样式 - 3 行显示 */
+.tr-price-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tr-price-row-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tr-price-row-item select,
+.tr-price-row-item input {
+    padding: 6px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.tr-price-row-item select {
+    min-width: 55px;
+    background: #fff;
+}
+
+.tr-price-row-item input[type="number"] {
+    width: 60px;
+}
+
+.tr-price-row-item input[type="text"] {
+    width: 70px;
+}
+
+/* TR 价格行样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 4px;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a0aec0;
+}
+
+/* =========== 设置页面 =========== */
+.settings-page {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.settings-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.settings-section h3 {
+    font-size: 16px;
+    color: #2d3748;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.setting-item {
+    margin-bottom: 16px;
+}
+
+.setting-item label {
+    display: block;
+    font-size: 13px;
+    color: #4a5568;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.setting-item input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.setting-item input:focus {
+    outline: none;
+    border-color: #3182ce;
+}
+
+.setting-actions {
+    margin-top: 20px;
+}
+
+.setting-desc {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.coming-soon {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    color: #92400e;
+}
+
+.about-info {
+    color: #4a5568;
+    line-height: 1.8;
+}
+
+.about-info strong {
+    color: #2d3748;
+    font-size: 15px;
+}
+
+/* =========== 首页 =========== */
+.home-page {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #3182ce;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #718096;
+}
+
+.quick-actions {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.quick-actions h3 {
+    font-size: 16px;
+    color: #2d3748;
+    margin-bottom: 16px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+    padding: 10px 20px;
+    font-size: 15px;
+}
+
+/* 分页控件 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+}
+
+.pagination-info {
+    font-size: 14px;
+    color: #4a5568;
+}
+
+.pagination .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
